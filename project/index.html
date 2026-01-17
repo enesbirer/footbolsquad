@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Performance Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=2" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <img src="./assets/icons/Smart Football Squad.png" alt="Logo" style="height:28px; border-radius:6px" />
+            <span style="margin-left:8px; display:inline-block;">FootballSQUAD</span>
+          </div>
+          <button id="hamburger" class="hamburger" aria-label="Menüyü Aç/Kapat">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <nav class="nav">
+          <a href="#/dashboard" class="nav-link">
+            <img src="./assets/icons/home.svg" alt="Home" />
+            <span>Oyuncular</span>
+          </a>
+          <a href="#/team/1" class="nav-link" id="navTeamLink">
+            <img src="./assets/icons/team.svg" alt="Team" />
+            <span>Takım</span>
+          </a>
+          <a href="#/kadro" class="nav-link">
+            <img src="./assets/icons/squad.svg" alt="Kadro" />
+            <span>Kadro</span>
+          </a>
+          <a href="#/fixtures" class="nav-link">
+            <img src="./assets/icons/fixtures.svg" alt="Fixtures" />
+            <span>Fikstür</span>
+          </a>
+          <a href="#/compare" class="nav-link">
+            <img src="./assets/icons/compare.svg" alt="Compare" />
+            <span>Karşılaştırma</span>
+          </a>
+          <a href="#/transfer" class="nav-link">
+            <img src="./assets/icons/transfer.svg" alt="Transfer" />
+            <span>Transfer Önerileri</span>
+          </a>
+          <a href="#/logs" class="nav-link">
+            <img src="./assets/icons/fixtures.svg" alt="Logs" />
+            <span>Loglar</span>
+          </a>
+          
+          <div style="margin-top: auto;"></div>
+
+          <div class="user-profile-section" id="userProfileSection" onclick="document.getElementById('userProfileMenu').style.display = document.getElementById('userProfileMenu').style.display === 'block' ? 'none' : 'block'" style="padding: 1rem; border-top: 1px solid rgba(255,255,255,0.1); cursor: pointer; position: relative;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div id="sidebarUserAvatar" style="width: 32px; height: 32px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">U</div>
+                <div style="flex: 1; overflow: hidden;">
+                    <div id="sidebarUserName" style="font-weight: 600; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">User</div>
+                    <div id="sidebarUserTeam" style="font-size: 0.8rem; color: #888;">Team</div>
+                </div>
+                <!-- Simple Arrow -->
+                <span style="font-size: 0.8rem; color: #888;">▲</span>
+            </div>
+            
+            <!-- Popover Menu -->
+            <div id="userProfileMenu" style="display: none; position: absolute; bottom: 100%; left: 0; right: 0; background: #1e1e1e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; margin-bottom: 5px; overflow: hidden; box-shadow: 0 -4px 10px rgba(0,0,0,0.5); z-index: 100;">
+                <div style="padding: 10px 15px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <div style="font-size: 0.8rem; color: #888;">Aktif Kullanıcı</div>
+                    <div id="menuUserName" style="font-weight: 600;">User</div>
+                </div>
+                <a href="#/users" onclick="localStorage.removeItem('currentUser'); location.reload();" style="display: block; padding: 10px 15px; color: #ff4d4d; text-decoration: none; transition: background 0.2s;">
+                    Çıkış Yap
+                </a>
+            </div>
+        </div>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <h1 class="title">Football Performance Analyzer</h1>
+          <div class="topbar-actions">
+            <input type="search" id="globalSearch" class="input" placeholder="Oyuncu ara..." />
+          </div>
+        </header>
+        <section id="app-view" class="view"></section>
+      </main>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/charts.js"></script>
+    <script src="./js/dashboard.js"></script>
+    <script src="./js/team.js"></script>
+    <script src="./js/squad.js"></script>
+    <script src="./js/fixtures.js"></script>
+    <script src="./js/match.js"></script>
+    <script src="./js/detail.js"></script>
+    <script src="./js/compare.js"></script>
+    <script src="./js/transfer.js"></script>
+    <script src="./js/logs.js"></script>
+    <script src="./js/users.js"></script>
+    <script src="./js/router.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Enes",
+    "manager_name": "alex de souza",
+    "team_preference": "Fenerbahçe",
+    "theme_color": "#002D72",
+    "id": 9,
+    "created_at": "2026-01-13T20:47:22.946Z"
+  },
+  {
+    "name": "mertcan",
+    "manager_name": "lorenzo pedro manchiniea",
+    "team_preference": "Manchester City",
+    "theme_color": "#6CABDD",
+    "id": 8,
+    "created_at": "2026-01-13T20:17:43.095Z"
+  },
+  {
+    "name": "talha",
+    "manager_name": "fatih terim",
+    "team_preference": "Atletico Madrid",
+    "theme_color": "#CB3524",
+    "id": 7,
+    "created_at": "2026-01-13T20:17:13.158Z"
+  },
+  {
+    "id": 1,
+    "name": "Vefa",
+    "manager_name": "Fatih Terim",
+    "team_preference": "Galatasaray",
+    "theme_color": "#A90432",
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "name": "AFK",
+    "manager_name": "Şenol Güneş",
+    "team_preference": "Beşiktaş",
+    "theme_color": "#000000",
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+]

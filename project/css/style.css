@@ -1,0 +1,357 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f9;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #202020;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sidebar-header {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #1DB954;
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    left: -250px;
+    transition: left 0.3s;
+    z-index: 1000;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+  .hamburger {
+    display: block;
+  }
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  color: #ccc;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  transition: background 0.2s;
+}
+
+.nav-link img {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  filter: brightness(0) invert(0.8);
+}
+
+.nav-link:hover img, .nav-link.active img {
+  filter: brightness(0) invert(1);
+}
+
+.nav-link:hover, .nav-link.active {
+  background-color: #333;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  background: white;
+  padding: 15px 30px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.view {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Components */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border: 1px solid #e0e0e0;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.player-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.player-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  border-color: #1DB954;
+}
+
+.player-card .icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  padding: 5px;
+}
+
+.player-card .name {
+  font-weight: 600;
+  font-size: 1.1em;
+  color: #333;
+}
+
+.player-card .meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.badge {
+  background: #f0f0f0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.compare-table th, .compare-table td {
+  border: 1px solid #eee;
+  padding: 12px;
+  text-align: left;
+}
+
+.compare-table th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+}
+
+.input, select.input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn {
+  padding: 10px 20px;
+  background-color: #1DB954;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background-color: #1ed760;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #1DB954;
+  color: #1DB954;
+}
+
+.btn-outline:hover {
+  background: #f0fdf4;
+}
+
+.progress {
+  background: #eee;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.bar {
+  background: #1DB954;
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Squad Layout */
+.squad-layout {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 120px); /* Adjust for header/padding */
+}
+
+.squad-sidebar {
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reserves-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px; /* Scrollbar space */
+}
+
+.squad-pitch {
+  flex: 1;
+  background-color: #4CAF50;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255,255,255,0.1) 50px),
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255,255,255,0.1) 50px);
+  border-radius: 12px;
+  position: relative;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.2);
+  border: 4px solid white;
+  overflow: hidden;
+}
+
+.pitch-line {
+  position: absolute;
+  border: 2px solid rgba(255,255,255,0.6);
+  pointer-events: none;
+}
+
+.center-line {
+  top: 50%; left: 0; width: 100%; height: 0;
+}
+
+.center-circle {
+  top: 50%; left: 50%; width: 120px; height: 120px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.penalty-area-top {
+  top: 0; left: 50%; width: 40%; height: 16%;
+  transform: translateX(-50%);
+  border-top: none;
+}
+
+.penalty-area-bottom {
+  bottom: 0; left: 50%; width: 40%; height: 16%;
+  transform: translateX(-50%);
+  border-bottom: none;
+}
+
+.pitch-player {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  transition: transform 0.2s;
+}
+
+.pitch-player:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  z-index: 20;
+}
+
+

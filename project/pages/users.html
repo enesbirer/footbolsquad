@@ -1,0 +1,326 @@
+<div class="users-container" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); padding: 2rem;">
+    
+    <div style="margin-bottom: 3rem; text-align: center;">
+        <h1 style="font-size: 3rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; letter-spacing: -1px;">Hoş Geldiniz</h1>
+        <p style="color: #94a3b8; font-size: 1.1rem;">Devam etmek için bir profil seçin veya yeni oluşturun</p>
+    </div>
+
+    <div id="users-grid" class="users-grid">
+        <!-- Users will be injected here -->
+    </div>
+</div>
+
+<!-- Add User Modal (Full Screen Blur) -->
+<div id="addUserModal" class="blur-modal" style="display: none;">
+    <div class="blur-modal-content">
+        <div class="modal-header-clean">
+            <h3><i class="fas fa-user-plus" style="margin-right: 10px; color: #3b82f6;"></i>Yeni Kullanıcı Oluştur</h3>
+        </div>
+        
+        <div class="modal-body-clean">
+            <div class="form-group-clean">
+                <label><i class="fas fa-user" style="width: 20px;"></i> Kullanıcı Adı</label>
+                <input type="text" id="newUserName" placeholder="Örn: Ahmet">
+            </div>
+            <div class="form-group-clean">
+                <label><i class="fas fa-user-tie" style="width: 20px;"></i> Menajer Adı</label>
+                <input type="text" id="newManagerName" placeholder="Örn: Fatih Terim">
+            </div>
+            <div class="form-group-clean">
+                <label><i class="fas fa-shield-alt" style="width: 20px;"></i> Favori Takım</label>
+                <select id="newTeamPref">
+                    <option value="Galatasaray">Galatasaray</option>
+                    <option value="Fenerbahçe">Fenerbahçe</option>
+                    <option value="Beşiktaş">Beşiktaş</option>
+                    <option value="Real Madrid">Real Madrid</option>
+                    <option value="Barcelona">Barcelona</option>
+                    <option value="Liverpool">Liverpool</option>
+                    <option value="Manchester City">Manchester City</option>
+                    <option value="Atletico Madrid">Atletico Madrid</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-footer-clean">
+            <button class="btn-clean btn-cancel" onclick="Users.closeAddUserModal()">
+                <i class="fas fa-times"></i> Geri
+            </button>
+            <button class="btn-clean btn-save" onclick="Users.createUser()">
+                <i class="fas fa-check"></i> Kaydet
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Grid Layout */
+    .users-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 2rem;
+        width: 100%;
+        max-width: 1200px;
+        justify-content: center;
+        padding: 0 1rem;
+    }
+
+    /* User Card */
+    .user-card {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 24px;
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 320px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .user-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        background: rgba(30, 41, 59, 0.8);
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .user-avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        border: 4px solid rgba(255,255,255,0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .user-card:hover .user-avatar {
+        transform: scale(1.1);
+    }
+
+    .user-name {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #f1f5f9;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .user-manager {
+        font-size: 1rem;
+        color: #94a3b8;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .delete-user-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(239, 68, 68, 0.1);
+        border: none;
+        color: #ef4444;
+        cursor: pointer;
+        opacity: 0;
+        transition: all 0.3s;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+    
+    .delete-user-btn:hover {
+        background: #ef4444;
+        color: white;
+        transform: rotate(90deg);
+    }
+
+    .user-card:hover .delete-user-btn {
+        opacity: 1;
+    }
+
+    /* Add User Card */
+    .add-user-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 2px dashed rgba(255, 255, 255, 0.15);
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .add-user-card:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(59, 130, 246, 0.5);
+        color: #fff;
+    }
+
+    .add-icon {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 2.5rem;
+        transition: all 0.3s;
+    }
+
+    .add-user-card:hover .add-icon {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+        transform: rotate(90deg);
+    }
+
+    /* Blur Modal */
+    .blur-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .blur-modal-content {
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 2.5rem;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .blur-modal-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+
+    .modal-header-clean h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 2rem;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .form-group-clean {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group-clean label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #94a3b8;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .form-group-clean input,
+    .form-group-clean select {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s;
+        outline: none;
+    }
+
+    .form-group-clean input:focus,
+    .form-group-clean select:focus {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+    
+    .form-group-clean select option {
+        background: #1e293b;
+        color: #fff;
+    }
+
+    .modal-footer-clean {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.5rem;
+    }
+
+    .btn-clean {
+        flex: 1;
+        padding: 1rem;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-cancel {
+        background: rgba(255, 255, 255, 0.05);
+        color: #94a3b8;
+    }
+
+    .btn-cancel:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+        box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-save:hover {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(40px) scale(0.95); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+</style>

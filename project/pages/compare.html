@@ -1,0 +1,18 @@
+<!-- Comparison Page: 2 futbolcuyu seç ve karşılaştır -->
+<section>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom:12px;">
+    <select id="compareA" class="input"></select>
+    <select id="compareB" class="input"></select>
+  </div>
+
+  <div class="chart-box" style="height:260px; margin-bottom:12px;">
+    <canvas id="compareChart"></canvas>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr><th>Özellik</th><th>Oyuncu A</th><th>Oyuncu B</th></tr>
+    </thead>
+    <tbody id="compareTableBody"></tbody>
+  </table>
+</section>
